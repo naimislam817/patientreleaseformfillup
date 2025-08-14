@@ -74,9 +74,9 @@ export default function PatientReleaseBill() {
     if (!patientInfo.id) return;
 
     const hospitalInfo = {
-      name: "Demo Hospital",
-      address: "123 Demo Street, Dhaka",
-      unit: "Main Unit",
+      name: "Millennium Hospital",
+      address: "Sutrapur, Dhaka",
+      unit: "Main Unit- 1 ",
     };
 
     const previewPatientInfo = {
@@ -152,7 +152,7 @@ export default function PatientReleaseBill() {
   };
 
   const labelStyle = { display: "block", fontWeight: "bold", marginBottom: "2px" };
-  const inputStyle = { width: "100%", padding: "3px", marginBottom: "5px", boxSizing: "border-box" };
+  const inputStyle = { width: "100%", padding: "3px", marginBottom: "2px", boxSizing: "border-box" };
   const headerStyle = { fontSize: "14px", fontWeight: "bold", marginBottom: "8px", borderBottom: "2px solid #ddd", paddingBottom: "3px" };
 
   return (
@@ -162,133 +162,296 @@ export default function PatientReleaseBill() {
       </h2>
 
       {/* Box 1 - Patient Info */}
-      <div style={boxStyle}>
-        <div style={headerStyle}>Patient Information</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px" }}>
-          <div>
-            <label style={labelStyle}>Patient ID</label>
-            <input value={patientId} onChange={handlePatientIdChange} style={{ ...inputStyle, backgroundColor: "#fff9c4" }} />
-            <label style={labelStyle}>Patient Name</label>
-            <input value={patientInfo.name || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Address</label>
-            <input value={patientInfo.address || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Ref By</label>
-            <input value={patientInfo.refBy || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Remarks</label>
-            <input value={patientInfo.remarks || ""} style={inputStyle} readOnly />
-          </div>
-          <div>
-            <label style={labelStyle}>Admission Date</label>
-            <input value={patientInfo.admissionDate || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Time</label>
-            <input value={patientInfo.admissionTime || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Mobile No</label>
-            <input value={patientInfo.mobile || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Bed No</label>
-            <input value={patientInfo.bedNo || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Under Dr.</label>
-            <input value={patientInfo.underDr || ""} style={inputStyle} readOnly />
-          </div>
-          <div>
-            <label style={labelStyle}>Department</label>
-            <input value={patientInfo.department || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Total Days</label>
-            <input value={patientInfo.totalDays || ""} style={inputStyle} readOnly />
-          </div>
-        </div>
-      </div>
+{/* Box 1 - Patient Info */}
+{/* Box 1 - Patient Info */}
+<div style={boxStyle}>
+  <div style={headerStyle}>Patient Information</div>
+  
+  {/* Row 1 - Patient ID & Admission Date/Time */}
+  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", alignItems: "center" }}>
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <label style={{ width: "120px", fontWeight: "bold" }}>Patient ID</label>
+      <input
+        value={patientId}
+        onChange={handlePatientIdChange}
+        style={{ ...inputStyle, backgroundColor: "#fff9c4", flex: 1 }}
+      />
+    </div>
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <label style={{ width: "140px", fontWeight: "bold" }}>Admission Date & Time</label>
+      <input value={patientInfo.admissionDate || ""} style={{ ...inputStyle, flex: 1 }} readOnly />
+      <input value={patientInfo.admissionTime || ""} style={{ ...inputStyle, flex: 0.6, marginLeft: "2px" }} readOnly />
+    </div>
+  </div>
+
+  {/* Row 2 - Patient Name & Mobile No + Department */}
+  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5px", marginTop: "2px" }}>
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <label style={{ width: "120px", fontWeight: "bold" }}>Patient Name</label>
+      <input value={patientInfo.name || ""} style={{ ...inputStyle, flex: 1 }} readOnly />
+    </div>
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <label style={{ width: "140px", fontWeight: "bold" }}>Mobile No</label>
+      <input value={patientInfo.mobile || ""} style={{ ...inputStyle, width: "120px", marginRight: "2px" }} readOnly />
+      <label style={{ width: "90px", fontWeight: "bold" }}>Department</label>
+      <input value={patientInfo.department || ""} style={{ ...inputStyle, width: "120px" }} readOnly />
+    </div>
+  </div>
+
+  {/* Row 3 - Address & Bed No + Total Days */}
+  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "2px" }}>
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <label style={{ width: "120px", fontWeight: "bold" }}>Address</label>
+      <input value={patientInfo.address || ""} style={{ ...inputStyle, flex: 1 }} readOnly />
+    </div>
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <label style={{ width: "140px", fontWeight: "bold" }}>Bed No</label>
+      <input value={patientInfo.bedNo || ""} style={{ ...inputStyle, width: "120px", marginRight: "2px" }} readOnly />
+      <label style={{ width: "90px", fontWeight: "bold" }}>Total Days</label>
+      <input value={patientInfo.totalDays || ""} style={{ ...inputStyle, width: "80px" }} readOnly />
+    </div>
+  </div>
+
+  {/* Row 4 - Ref By (two inputs) & Under Dr. */}
+  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "2px" }}>
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <label style={{ width: "120px", fontWeight: "bold" }}>Ref By</label>
+      <input value={patientInfo.refBy || ""} style={{ ...inputStyle, width: "80px", marginRight: "2px" }} readOnly />
+      <input value={patientInfo.refByName || ""} style={{ ...inputStyle, flex: 1 }} readOnly />
+    </div>
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <label style={{ width: "140px", fontWeight: "bold" }}>Under Dr.</label>
+      <input value={patientInfo.underDr || ""} style={{ ...inputStyle, width: "80px", marginRight: "2px" }} readOnly />
+      <input value={patientInfo.underDrName || ""} style={{ ...inputStyle, flex: 1 }} readOnly />
+    </div>
+  </div>
+
+  {/* Row 5 - Remarks (longer field) */}
+  <div style={{ display: "flex", alignItems: "center", marginTop: "2px" }}>
+    <label style={{ width: "120px", fontWeight: "bold" }}>Admission Remarks</label>
+    <input value={patientInfo.remarks || ""} style={{ ...inputStyle, flex: 1, marginRight: "10px" }} readOnly />
+     <label style={{ width: "60px", fontWeight: "bold" }}>Search</label>
+    <input value={"Search By Descriptions"} style={{ ...inputStyle, width: "120px" }} readOnly />
+  </div>
+</div>
+
+
 
       {/* Box 2 - Services Table */}
-      <div style={boxStyle}>
-        <div style={headerStyle}>Services</div>
-        <table border="1" cellPadding="3" cellSpacing="0" style={{ width: "100%", fontSize: "12px", borderCollapse: "collapse" }}>
-          <thead style={{ backgroundColor: "black", color: "white" }}>
-            <tr>
-              <th>Room</th>
-              <th>Code</th>
-              <th>Description</th>
-              <th>Rate</th>
-              <th>Qty</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {tableData.length > 0 ? (
-              tableData.map((row, idx) => (
-                <tr key={idx} style={{ backgroundColor: idx % 2 === 0 ? "#ffffff" : "#f2f2f2" }}>
-                  <td>{row.room}</td>
-                  <td>{row.code}</td>
-                  <td>{row.description}</td>
-                  <td>{row.rate}</td>
-                  <td>{row.qty}</td>
-                  <td>{row.total}</td>
-                </tr>
-              ))
-            ) : (
-              <tr><td colSpan="6" style={{ textAlign: "center" }}>No data available</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+    <div style={boxStyle}>
+  <div style={headerStyle}>Services</div>
+  <table
+    border="1"
+    cellPadding="3"
+    cellSpacing="0"
+    style={{ width: "100%", fontSize: "12px", borderCollapse: "collapse" }}
+  >
+    <thead style={{ backgroundColor: "black", color: "white" }}>
+      <tr>
+        <th>Room</th>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Rate</th>
+        <th>Qty</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {tableData.length > 0 ? (
+        tableData.map((row, idx) => (
+          <tr
+            key={idx}
+            style={{
+              backgroundColor: idx % 2 === 0 ? "#ffffff" : "#f2f2f2"
+            }}
+          >
+            <td>{row.room}</td>
+            <td>{row.code}</td>
+            <td>
+              <a
+                href="#"
+                style={{
+                  color: "blue",
+                  textDecoration: "underline",
+                  cursor: "pointer"
+                }}
+              >
+                {row.description}
+              </a>
+            </td>
+            <td>{row.rate}</td>
+            <td>{row.qty}</td>
+            <td>{row.total}</td>
+          </tr>
+        ))
+      ) : (
+        <tr>
+          <td colSpan="6" style={{ textAlign: "center" }}>
+            No data available
+          </td>
+        </tr>
+      )}
+    </tbody>
+  </table>
+</div>
+
 
       {/* Box 3 - Billing & Payment */}
-      <div style={boxStyle}>
-        <div style={headerStyle}>Billing & Payment</div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "15px" }}>
-          <div>
-            <label style={labelStyle}>Total Charge</label>
-            <input value={totals.totalCharge || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Service Charge</label>
-            <input value={totals.serviceCharge || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Grand Total</label>
-            <input value={totals.grandTotal || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Payable</label>
-            <input value={totals.payable || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Advance</label>
-            <input value={totals.advance || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Previous Less</label>
-            <input value={totals.previousLess || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Return Amount</label>
-            <input value={totals.returnAmount || ""} style={inputStyle} readOnly />
-          </div>
-          <div>
-            <table style={{ width: "100%", borderCollapse: "collapse", marginBottom: "8px" }}>
-              <tbody>
-                <tr>
-                  <td style={{ width: "25%" }}>CashAmt</td>
-                  <td><input value={totals.cashAmt || ""} style={inputStyle} readOnly /></td>
-                  <td style={{ width: "25%" }}>CardAmt</td>
-                  <td><input value={totals.cardAmt || ""} style={inputStyle} readOnly /></td>
-                </tr>
-                <tr>
-                  <td>ChequeAmt</td>
-                  <td><input value={totals.chequeAmt || ""} style={inputStyle} readOnly /></td>
-                  <td>Cheque Date</td>
-                  <td><input value={totals.chequeDate || ""} style={inputStyle} readOnly /></td>
-                </tr>
-              </tbody>
-            </table>
-            <label style={labelStyle}>Net Payment</label>
-            <input value={totals.netPayment || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Card No</label>
-            <input value={totals.cardNo || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Cheque No</label>
-            <input value={totals.chequeNo || ""} style={inputStyle} readOnly />
-            <label style={labelStyle}>Remarks</label>
-            <input value={totals.remarks || ""} style={inputStyle} readOnly />
-          </div>
-        </div>
+{/* Box 3 - Billing & Payment */}
+<div style={boxStyle}>
+  <div style={headerStyle}>Billing & Payment</div>
+
+  {/* First Box */}
+  <div style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr 1fr",
+    border: "1px solid #ccc",
+    padding: "10px",
+    marginBottom: "10px",
+    gap: "15px"
+  }}>
+    {/* Column 1 */}
+    <div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Total Charge</label>
+        <input value={totals.totalCharge || ""} style={inputStyle} readOnly />
       </div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Service Charge</label>
+        <input value={totals.serviceCharge || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Grand Total</label>
+        <input value={totals.grandTotal || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <label style={labelStyle}>Payable</label>
+        <input value={totals.payable || ""} style={inputStyle} readOnly />
+      </div>
+    </div>
+
+    {/* Column 2 */}
+    <div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Patient Status</label>
+        <select style={inputStyle} disabled>
+          <option>Select</option>
+        </select>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Advance</label>
+        <input value={totals.advance || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Previous Less</label>
+        <input value={totals.previousLess || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <label style={labelStyle}>Return Amount</label>
+        <input value={totals.returnAmount || ""} style={inputStyle} readOnly />
+      </div>
+    </div>
+
+    {/* Column 3 */}
+    <div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Print Type</label>
+        <select style={inputStyle} disabled>
+          <option>Select</option>
+        </select>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Less</label>
+        <input value={totals.less || "0.00"} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Total Less</label>
+        <input value={totals.totalLess || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <label style={labelStyle}>Rest Due</label>
+        <input value={totals.restDue || ""} style={inputStyle} readOnly />
+      </div>
+    </div>
+  </div>
+
+  {/* Second Box */}
+  <div style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr 1fr",
+    border: "1px solid #ccc",
+    padding: "2px",
+    gap: "4px"
+  }}>
+    {/* Column 1 */}
+    <div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>CashAmt</label>
+        <input value={totals.cashAmt || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>CardAmt</label>
+        <input value={totals.cardAmt || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>ChequeAmt</label>
+        <input value={totals.chequeAmt || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <label style={labelStyle}>Cheque Date</label>
+        <input value={totals.chequeDate || ""} style={inputStyle} readOnly />
+      </div>
+    </div>
+
+    {/* Column 2 */}
+    <div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Net Payment</label>
+        <input value={totals.netPayment || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Card No</label>
+        <input value={totals.cardNo || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Cheque No</label>
+        <input value={totals.chequeNo || ""} style={inputStyle} readOnly />
+      </div>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <label style={labelStyle}>Remarks</label>
+        <input value={totals.remarks || ""} style={inputStyle} readOnly />
+      </div>
+    </div>
+
+    {/* Column 3 */}
+    <div>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "2px" }}>
+        <label style={labelStyle}>Card Bank</label>
+        <select style={inputStyle} disabled>
+          <option>Select</option>
+        </select>
+      </div>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <label style={labelStyle}>Cheque Bank</label>
+        <select style={inputStyle} disabled>
+          <option>Select</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
       {/* Buttons */}
       <div style={{ textAlign: "center", marginTop: "10px" }}>
-        <button style={{ padding: "5px 10px", backgroundColor: "#007bff", color: "white", marginRight: "5px", border: "none", borderRadius: "3px" }} onClick={handlePreviewClick} disabled={!patientInfo.id}>
+        <button style={{ padding: "2px 4px", backgroundColor: "#007bff", color: "white", marginRight: "5px", border: "none", borderRadius: "3px" }} onClick={handlePreviewClick} disabled={!patientInfo.id}>
           Preview Bill
         </button>
-        <button style={{ padding: "5px 10px", backgroundColor: "green", color: "white", marginRight: "5px", border: "none", borderRadius: "3px" }}>
+        <button style={{ padding: "2px 4px", backgroundColor: "green", color: "white", marginRight: "5px", border: "none", borderRadius: "3px" }}>
           Save
         </button>
-        <button style={{ padding: "5px 10px", backgroundColor: "gray", color: "white", border: "none", borderRadius: "3px" }}>
+        <button style={{ padding: "2px 4px", backgroundColor: "gray", color: "white", border: "none", borderRadius: "3px" }}>
           List
         </button>
       </div>
